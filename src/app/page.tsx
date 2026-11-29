@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -25,6 +26,32 @@ const BTN_PRIMARY =
   "inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-[#6a3222] to-cocoa px-7 py-3.5 text-sm font-medium text-white shadow-[0_10px_24px_-10px_rgba(75,34,24,0.7)] transition-transform hover:-translate-y-0.5";
 const BTN_OUTLINE =
   "inline-flex items-center gap-2 rounded-lg border border-cocoa/20 bg-white/40 px-7 py-3.5 text-sm font-medium text-cocoa backdrop-blur-sm transition-colors hover:bg-white/70";
+const HERO_SLIDES = [
+  {
+    src: "/images/hero-editorial.png",
+    alt: "Woman applying face serum with a glass dropper against a soft pink studio backdrop",
+    position: "object-[75%_25%]",
+  },
+  {
+    src: "/images/articles/elegant-outfit-ideas.jpg",
+    alt: "",
+    position: "object-[50%_30%]",
+  },
+  {
+    src: "/images/articles/minimal-nail-designs.jpg",
+    alt: "",
+    position: "object-center",
+  },
+  {
+    src: "/images/editorial-promo.jpg",
+    alt: "",
+    position: "object-center",
+  },
+] as const;
+const HERO_BTN_PRIMARY =
+  "inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-milk px-7 py-3.5 text-sm font-medium text-cocoa shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)] transition hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-cocoa min-[400px]:w-auto";
+const HERO_BTN_OUTLINE =
+  "inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-white/50 bg-white/10 px-7 py-3.5 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-cocoa min-[400px]:w-auto";
 
 function PinkHeading({
   eyebrow,
@@ -93,15 +120,41 @@ export default function HomePage() {
 
   return (
     <div className="bg-milk">
-      {/* ───────────── 1. Hero ───────────── */}
-      <section className="hero-section relative isolate min-h-[560px] overflow-hidden">
-        <div className="hero-glow pointer-events-none absolute inset-y-0 left-0 z-0 w-[44%]" />
-        <div className="hero-content relative z-20 mx-auto flex min-h-[560px] max-w-7xl flex-col justify-center px-4 py-10 sm:px-6 lg:min-h-[680px] lg:px-8 lg:py-12">
-          <div className="relative z-10 max-w-3xl lg:w-[58%]">
-            <h1 className="hero-heading hero-enter text-[clamp(2.5rem,5vw,4.25rem)] font-semibold leading-[1.08] tracking-tight text-cocoa">
+      {/* ───────────── 1. Hero (full-screen slideshow + dark overlay) ───────────── */}
+      <section className="hero-slideshow relative isolate [clip-path:inset(0)]">
+        <div className="absolute inset-0 -z-10 lg:fixed">
+          {HERO_SLIDES.map((slide, index) => (
+            <div
+              key={slide.src}
+              className="hero-slide absolute inset-0"
+              style={{ "--i": index } as CSSProperties}
+            >
+              <div className="hero-zoom absolute inset-0">
+                <Image
+                  src={slide.src}
+                  alt={slide.alt}
+                  fill
+                  priority={index === 0}
+                  quality={90}
+                  sizes="100vw"
+                  className={`object-cover ${slide.position}`}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div
+          aria-hidden="true"
+          className="hero-overlay pointer-events-none absolute inset-0"
+        />
+
+        <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-col justify-center px-4 pb-20 pt-14 sm:px-6 lg:min-h-[inherit] lg:px-8 lg:pb-24 lg:pt-12">
+          <div className="max-w-3xl lg:w-[58%]">
+            <h1 className="hero-heading hero-enter text-[clamp(2.5rem,5.5vw,4.5rem)] font-semibold leading-[1.08] tracking-tight text-milk [text-shadow:0_2px_24px_rgba(0,0,0,0.35)]">
               <span className="block">
                 {leadWords}{" "}
-                <span className="hero-accent font-serif font-medium italic text-cocoa">
+                <span className="hero-accent font-medium italic text-petal">
                   {accentWord}
                 </span>
               </span>
@@ -110,27 +163,21 @@ export default function HomePage() {
               ) : null}
             </h1>
             <div className="hero-enter hero-enter-delay-1 mt-8 flex flex-col gap-3 min-[400px]:flex-row min-[400px]:flex-wrap min-[400px]:items-center">
-              <Link
-                href="/blog"
-                className={`${BTN_PRIMARY} min-h-12 w-full justify-center focus-visible:ring-2 focus-visible:ring-cocoa focus-visible:ring-offset-2 focus-visible:ring-offset-rosewater min-[400px]:w-auto`}
-              >
+              <Link href="/blog" className={HERO_BTN_PRIMARY}>
                 Explore the Journal
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link
-                href="/nail-art"
-                className={`${BTN_OUTLINE} min-h-12 w-full justify-center focus-visible:ring-2 focus-visible:ring-cocoa focus-visible:ring-offset-2 focus-visible:ring-offset-rosewater min-[400px]:w-auto`}
-              >
+              <Link href="/nail-art" className={HERO_BTN_OUTLINE}>
                 Nail Art Archive
               </Link>
             </div>
           </div>
-          <div className="relative z-10 mt-8 flex items-center gap-3 lg:absolute lg:bottom-10 lg:left-8 lg:mt-0">
-            <div className="flex -space-x-2 rounded-full bg-white/60 p-1 backdrop-blur-sm">
+          <div className="mt-8 flex items-center gap-3 lg:absolute lg:bottom-10 lg:left-8 lg:mt-0">
+            <div className="flex -space-x-2 rounded-full border border-white/25 bg-white/15 p-1 backdrop-blur-sm">
               {CATEGORIES.slice(0, 3).map((category) => (
                 <span
                   key={category.slug}
-                  className="relative h-9 w-9 overflow-hidden rounded-full border-2 border-white bg-petal"
+                  className="relative h-9 w-9 overflow-hidden rounded-full border-2 border-white/90 bg-petal"
                 >
                   <Image
                     src={category.image}
@@ -142,28 +189,32 @@ export default function HomePage() {
                 </span>
               ))}
             </div>
-            <p className="text-xs leading-5 text-cocoa">
-              <span className="font-medium text-cocoa">
-                Independent editorial
-              </span>
+            <p className="text-xs leading-5 text-white/90">
+              <span className="font-medium text-white">Independent editorial</span>
               <br />
               Timeless style, nail art &amp; everyday beauty.
             </p>
           </div>
         </div>
 
-        <div className="hero-image-frame relative z-10 h-[420px] w-full sm:h-[440px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[58%]">
-          <div className="hero-photo-mask absolute inset-0">
-            <Image
-              src="/images/hero-editorial.png"
-              alt="Woman applying face serum with a glass dropper against a soft pink studio backdrop"
-              fill
-              priority
-              quality={100}
-              sizes="(max-width: 560px) 560px, (max-width: 1023px) 100vw, 910px"
-              className="object-cover object-[84%_0%] lg:object-[84%_24%]"
+        <div
+          aria-hidden="true"
+          className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2"
+        >
+          {HERO_SLIDES.map((slide, index) => (
+            <span
+              key={slide.src}
+              className="hero-dot h-2 rounded-full bg-white"
+              style={{ "--i": index } as CSSProperties}
             />
-          </div>
+          ))}
+        </div>
+
+        <div
+          aria-hidden="true"
+          className="absolute bottom-6 right-8 z-20 hidden lg:block"
+        >
+          <div className="hero-scroll-line" />
         </div>
       </section>
 
