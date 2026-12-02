@@ -39,9 +39,8 @@ export function ProductComparisonTable({
               {row.map((cell, cellIdx) => (
                 <td
                   key={cellIdx}
-                  className={`px-5 py-3.5 text-dark-ink/85 ${
-                    cellIdx === 0 ? "font-medium text-dark-ink" : ""
-                  }`}
+                  className={`px-5 py-3.5 text-dark-ink/85 ${cellIdx === 0 ? "font-medium text-dark-ink" : ""
+                    }`}
                 >
                   {cell}
                 </td>

@@ -36,7 +36,7 @@ export function NewsletterSection() {
       aria-labelledby="newsletter-heading"
       className="bg-[linear-gradient(135deg,#fde8e3_0%,#f9cfc9_52%,#f2b3b0_100%)] py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+      <div className="mx-auto max-w-3xl px-5 text-center sm:px-6">
         <p className="inline-block rounded-full border border-white/70 bg-white/60 px-3.5 py-1 text-[11px] font-medium text-mocha backdrop-blur-sm">
           The {siteConfig.brandName} Letter
         </p>
@@ -70,12 +70,12 @@ export function NewsletterSection() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email address"
-              className="flex-1 rounded-lg border border-white/70 bg-white/70 px-4 py-3 text-sm text-cocoa backdrop-blur-sm placeholder:text-cocoa/80 focus:border-cocoa focus:outline-none"
+              className="min-h-12 flex-1 rounded-lg border border-white/70 bg-white/70 px-4 py-3 text-base text-cocoa backdrop-blur-sm placeholder:text-cocoa/80 focus:border-cocoa focus:outline-none sm:text-sm"
             />
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="rounded-lg bg-gradient-to-b from-[#6a3222] to-cocoa px-6 py-3 text-sm font-medium text-white shadow-[0_10px_24px_-10px_rgba(75,34,24,0.7)] transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+              className="min-h-12 rounded-lg bg-gradient-to-b from-[#6a3222] to-cocoa px-6 py-3 text-sm font-medium text-white shadow-[0_10px_24px_-10px_rgba(75,34,24,0.7)] transition-transform hover:-translate-y-0.5 disabled:opacity-60"
             >
               {status === "submitting" ? "Joining..." : "Subscribe"}
             </button>

@@ -36,7 +36,12 @@
   );
   --hero-slide-time: 6s;
   --hero-loop: 24s;
-  --hero-header-offset: 7rem;
+  --hero-header-offset: 4.5rem; /* mobile: header only; set to your real header height */
+}
+@media (min-width: 1024px) {
+  :root {
+    --hero-header-offset: 7rem; /* desktop: announcement bar + header */
+  }
 }
 
 @theme inline {
@@ -283,7 +288,7 @@ body {
 }
 
 .hero-slideshow {
-  min-height: max(640px, calc(100svh - var(--hero-header-offset)));
+  min-height: max(560px, calc(100svh - var(--hero-header-offset)));
 }
 
 .hero-overlay {

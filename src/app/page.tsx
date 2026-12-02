@@ -23,29 +23,29 @@ export const metadata: Metadata = buildPageMetadata({
 /* ───────────── Presentational helpers (no logic) ───────────── */
 
 const BTN_PRIMARY =
-  "inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-[#6a3222] to-cocoa px-7 py-3.5 text-sm font-medium text-white shadow-[0_10px_24px_-10px_rgba(75,34,24,0.7)] transition-transform hover:-translate-y-0.5";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-gradient-to-b from-[#6a3222] to-cocoa px-7 py-3.5 text-sm font-medium text-white shadow-[0_10px_24px_-10px_rgba(75,34,24,0.7)] transition-transform hover:-translate-y-0.5";
 const BTN_OUTLINE =
-  "inline-flex items-center gap-2 rounded-lg border border-cocoa/20 bg-white/40 px-7 py-3.5 text-sm font-medium text-cocoa backdrop-blur-sm transition-colors hover:bg-white/70";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-cocoa/20 bg-white/40 px-7 py-3.5 text-sm font-medium text-cocoa backdrop-blur-sm transition-colors hover:bg-white/70";
 const HERO_SLIDES = [
   {
-    src: "/images/hero-editorial.png",
+    src: "/images/hero-lifestyle.png",
     alt: "Woman applying face serum with a glass dropper against a soft pink studio backdrop",
     position: "object-[75%_25%]",
   },
   {
-    src: "/images/articles/elegant-outfit-ideas.jpg",
+    src: "/images/hero-accessories.png",
     alt: "",
-    position: "object-[50%_30%]",
+    position: "object-[75%_25%]",
   },
   {
-    src: "/images/articles/minimal-nail-designs.jpg",
+    src: "/images/hero-makeup.png",
     alt: "",
-    position: "object-center",
+    position: "object-[75%_25%]",
   },
   {
-    src: "/images/editorial-promo.jpg",
+    src: "/images/Elegant.png",
     alt: "",
-    position: "object-center",
+    position: "object-[75%_25%]",
   },
 ] as const;
 const HERO_BTN_PRIMARY =
@@ -71,7 +71,7 @@ function PinkHeading({
   return (
     <div className="mx-auto max-w-2xl text-center">
       {eyebrow ? (
-        <p className="inline-block rounded-full border border-white/70 bg-white/60 px-3.5 py-1 text-[11px] font-medium text-mocha backdrop-blur-sm">
+        <p className="inline-block rounded-full border border-white/70 bg-white/60 px-3.5 py-1 text-xs font-medium text-mocha backdrop-blur-sm">
           {eyebrow}
         </p>
       ) : null}
@@ -89,7 +89,7 @@ function PinkHeading({
       {actionLabel && actionHref ? (
         <Link
           href={actionHref}
-          className="group mt-5 inline-flex items-center gap-2 rounded-lg border border-cocoa/20 bg-white/50 px-5 py-2.5 text-xs font-medium text-cocoa transition-colors hover:bg-white/80"
+          className="group mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg border border-cocoa/20 bg-white/50 px-5 py-2.5 text-xs font-medium text-cocoa transition-colors hover:bg-white/80"
         >
           {actionLabel}
           <ArrowRight
@@ -149,9 +149,9 @@ export default function HomePage() {
           className="hero-overlay pointer-events-none absolute inset-0"
         />
 
-        <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-col justify-center px-4 pb-20 pt-14 sm:px-6 lg:min-h-[inherit] lg:px-8 lg:pb-24 lg:pt-12">
+        <div className="relative z-20 mx-auto flex min-h-[inherit] w-full max-w-7xl flex-col justify-center px-5 pb-[calc(4rem+env(safe-area-inset-bottom))] pt-10 sm:px-6 lg:px-8 lg:pb-24 lg:pt-12">
           <div className="max-w-3xl lg:w-[58%]">
-            <h1 className="hero-heading hero-enter text-[clamp(2.5rem,5.5vw,4.5rem)] font-semibold leading-[1.08] tracking-tight text-milk [text-shadow:0_2px_24px_rgba(0,0,0,0.35)]">
+            <h1 className="hero-heading hero-enter text-[clamp(2.25rem,4vw+1.25rem,4.5rem)] font-semibold leading-[1.08] tracking-tight text-milk [text-shadow:0_2px_24px_rgba(0,0,0,0.35)]">
               <span className="block">
                 {leadWords}{" "}
                 <span className="hero-accent font-medium italic text-petal">
@@ -172,7 +172,7 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="mt-8 flex items-center gap-3 lg:absolute lg:bottom-10 lg:left-8 lg:mt-0">
+          <div className="mt-7 flex items-center gap-3 lg:absolute lg:bottom-10 lg:left-8 lg:mt-0">
             <div className="flex -space-x-2 rounded-full border border-white/25 bg-white/15 p-1 backdrop-blur-sm">
               {CATEGORIES.slice(0, 3).map((category) => (
                 <span
@@ -199,7 +199,7 @@ export default function HomePage() {
 
         <div
           aria-hidden="true"
-          className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2"
+          className="absolute bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 z-20 flex -translate-x-1/2 items-center gap-2"
         >
           {HERO_SLIDES.map((slide, index) => (
             <span
@@ -219,7 +219,7 @@ export default function HomePage() {
       </section>
 
       {/* ───────────── 2. Highlights ───────────── */}
-      <section className="relative z-30 px-4 sm:px-6 lg:-mt-9 lg:px-8">
+      <section className="relative z-30 px-5 sm:px-6 lg:-mt-9 lg:px-8">
         <div className="mx-auto grid max-w-4xl grid-cols-3 divide-x divide-cocoa/10 rounded-2xl border border-white/70 bg-white/75 py-5 shadow-[0_20px_50px_-30px_rgba(75,34,24,0.45)] backdrop-blur">
           {[
             ["Curated", "Outfit & capsule edits"],
@@ -230,7 +230,7 @@ export default function HomePage() {
               <p className="font-sans text-base font-semibold text-cocoa sm:text-lg">
                 {title}
               </p>
-              <p className="mt-0.5 text-[11px] leading-snug text-cocoa/80 sm:text-xs">
+              <p className="mt-0.5 text-xs leading-snug text-cocoa/80 sm:text-xs">
                 {text}
               </p>
             </div>
@@ -240,7 +240,7 @@ export default function HomePage() {
 
       {/* ───────────── 3. Categories ───────────── */}
       <section className="py-12 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <PinkHeading
             eyebrow="Editorial Pillars"
             lead="Explore by"
@@ -252,7 +252,7 @@ export default function HomePage() {
           <div className="relative mt-8 sm:mt-12">
             <div
               role="list"
-              className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 -mx-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:overscroll-auto md:mx-0 md:px-0 md:pb-0 md:snap-none lg:grid-cols-5"
+              className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-5 px-5 -mx-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:overscroll-auto md:mx-0 md:px-0 md:pb-0 md:snap-none lg:grid-cols-5"
             >
               {CATEGORIES.map((category) => (
                 <Link
@@ -271,7 +271,7 @@ export default function HomePage() {
                     />
                   </div>
                   <div className="px-1 pt-4">
-                    <p className="text-[11px] font-medium text-mocha">
+                    <p className="text-xs font-medium text-mocha">
                       {category.eyebrow}
                     </p>
                     <h3 className="mt-0.5 font-sans text-lg font-semibold text-cocoa transition-colors group-hover:text-mocha">
@@ -290,7 +290,7 @@ export default function HomePage() {
             </div>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 -right-4 z-10 w-10 bg-gradient-to-l from-milk to-transparent md:hidden"
+              className="pointer-events-none absolute inset-y-0 -right-5 z-10 w-10 bg-gradient-to-l from-milk to-transparent md:hidden"
             />
           </div>
         </div>
@@ -298,7 +298,7 @@ export default function HomePage() {
 
       {/* ───────────── 4. Featured stories ───────────── */}
       <section className="bg-gradient-to-b from-rosewater/70 to-milk py-12 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <PinkHeading
             eyebrow="Editor's Selection"
             lead="Featured"
@@ -309,7 +309,7 @@ export default function HomePage() {
           />
           <div
             role="list"
-            className={`-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:mt-12 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:overscroll-auto md:px-0 md:pb-0 md:snap-none ${SOFT_CARDS} ${COMPACT_ARTICLE_CARDS} [&_article_h3]:line-clamp-2 [&_article_h3]:text-sm md:[&_article_h3]:line-clamp-none md:[&_article_h3]:text-3xl`}
+            className={`-mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-5 px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:mt-12 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:overscroll-auto md:px-0 md:pb-0 md:snap-none ${SOFT_CARDS} ${COMPACT_ARTICLE_CARDS} [&_article_h3]:line-clamp-2 [&_article_h3]:text-sm md:[&_article_h3]:line-clamp-none md:[&_article_h3]:text-3xl`}
           >
             {featuredPosts.map((article) => (
               <div
@@ -326,50 +326,50 @@ export default function HomePage() {
 
       {/* ───────────── 5. Point of view ───────────── */}
       <section className="py-12 sm:py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,#fde8e3_0%,#f9cfc9_60%,#f2b3b0_100%)] p-6 sm:p-10 lg:grid-cols-12 lg:gap-14 lg:p-14">
             <div className="lg:col-span-5">
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-white/70 bg-white/40 shadow-[0_24px_50px_-28px_rgba(75,34,24,0.55)]">
-              <Image
-                src="/images/editorial-promo.jpg"
-                alt="Sunlit travertine vanity with blush silk scarf, tortoiseshell sunglasses, white ranunculus, and minimalist glass fragrance bottle"
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
-              />
+                <Image
+                  src="/images/editorial-promo.jpg"
+                  alt="Sunlit travertine vanity with blush silk scarf, tortoiseshell sunglasses, white ranunculus, and minimalist glass fragrance bottle"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
               </div>
             </div>
 
             <div className="lg:col-span-7">
-              <p className="inline-block rounded-full border border-white/70 bg-white/60 px-3.5 py-1 text-[11px] font-medium text-mocha backdrop-blur-sm">
-              The Aurevellea Point of View
+              <p className="inline-block rounded-full border border-white/70 bg-white/60 px-3.5 py-1 text-xs font-medium text-mocha backdrop-blur-sm">
+                The Aurevellea Point of View
               </p>
               <h2 className="mt-4 font-sans text-3xl font-semibold leading-tight tracking-tight text-cocoa sm:text-5xl">
-              Quiet Confidence{" "}
-              <span className="font-serif font-medium italic text-mocha">
-                Over
-              </span>{" "}
-              Passing Noise
+                Quiet Confidence{" "}
+                <span className="font-serif font-medium italic text-mocha">
+                  Over
+                </span>{" "}
+                Passing Noise
               </h2>
               <p className="mt-5 max-w-xl text-sm leading-7 text-cocoa/80 sm:text-base">
-              Aurevellea was created as a calm, considered corner of the
-              internet for women who appreciate timeless tailoring, soft
-              neutral manicures, uncomplicated beauty routines, and
-              intentional daily details.
+                Aurevellea was created as a calm, considered corner of the
+                internet for women who appreciate timeless tailoring, soft
+                neutral manicures, uncomplicated beauty routines, and
+                intentional daily details.
               </p>
               <p className="mt-4 max-w-xl text-sm leading-7 text-cocoa/80">
-              Every guide is written to be practical, clear, and genuinely
-              useful—without exaggerated claims, cluttered layouts, or
-              overwhelming trend cycles.
+                Every guide is written to be practical, clear, and genuinely
+                useful—without exaggerated claims, cluttered layouts, or
+                overwhelming trend cycles.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/about" className={BTN_PRIMARY}>
-                About Aurevellea
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link href="/fashion" className={BTN_OUTLINE}>
-                Explore Fashion
-              </Link>
+              <div className="mt-8 flex flex-col gap-3 min-[400px]:flex-row min-[400px]:flex-wrap [&>a]:w-full min-[400px]:[&>a]:w-auto">
+                <Link href="/about" className={BTN_PRIMARY}>
+                  About Aurevellea
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link href="/fashion" className={BTN_OUTLINE}>
+                  Explore Fashion
+                </Link>
               </div>
             </div>
           </div>
@@ -378,7 +378,7 @@ export default function HomePage() {
 
       {/* ───────────── 6. Trending ───────────── */}
       <section className="py-12 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <PinkHeading
             eyebrow="Saved & Revisited"
             lead="Trending"
@@ -388,7 +388,7 @@ export default function HomePage() {
             actionHref="/nail-art"
           />
           <div
-            className={`mt-8 grid grid-cols-2 gap-3 max-[375px]:-mx-2 max-[375px]:gap-2 sm:mt-12 md:grid-cols-2 md:gap-6 lg:grid-cols-4 ${SOFT_CARDS} ${COMPACT_ARTICLE_CARDS} [&_article_h3]:line-clamp-2 [&_article_h3]:text-sm md:[&_article_h3]:line-clamp-none md:[&_article_h3]:text-xl`}
+            className={`mt-8 grid grid-cols-2 gap-3 sm:mt-12 md:grid-cols-2 md:gap-6 lg:grid-cols-4 ${SOFT_CARDS} ${COMPACT_ARTICLE_CARDS} [&_article_h3]:line-clamp-2 [&_article_h3]:text-sm md:[&_article_h3]:line-clamp-none md:[&_article_h3]:text-xl`}
           >
             {trendingPosts.map((article) => (
               <ArticleCard key={article.slug} article={article} />
@@ -399,7 +399,7 @@ export default function HomePage() {
 
       {/* ───────────── 7. Latest articles ───────────── */}
       <section className="bg-gradient-to-b from-milk via-rosewater/60 to-milk py-12 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <PinkHeading
             eyebrow="Recent Dispatches"
             lead="Latest From the"
@@ -409,7 +409,7 @@ export default function HomePage() {
             actionHref="/blog"
           />
           <div
-            className={`mt-8 grid grid-cols-2 gap-3 max-[375px]:-mx-2 max-[375px]:gap-2 sm:mt-12 md:grid-cols-2 md:gap-8 lg:grid-cols-3 ${SOFT_CARDS} ${COMPACT_ARTICLE_CARDS} [&_article_h3]:line-clamp-2 [&_article_h3]:text-sm md:[&_article_h3]:line-clamp-none md:[&_article_h3]:text-xl`}
+            className={`mt-8 grid grid-cols-2 gap-3 sm:mt-12 md:grid-cols-2 md:gap-8 lg:grid-cols-3 ${SOFT_CARDS} ${COMPACT_ARTICLE_CARDS} [&_article_h3]:line-clamp-2 [&_article_h3]:text-sm md:[&_article_h3]:line-clamp-none md:[&_article_h3]:text-xl`}
           >
             {latestPosts.map((article, index) =>
               index >= 4 ? (
@@ -433,7 +433,7 @@ export default function HomePage() {
 
       {/* ───────────── 8. Pinterest moodboard ───────────── */}
       <section className="py-12 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <PinkHeading
             eyebrow="Save for Later"
             lead="Pinterest Visual"
@@ -459,7 +459,7 @@ export default function HomePage() {
             )}
           </div>
 
-          <div className="mt-8 grid grid-cols-2 gap-3 max-[375px]:-mx-2 max-[375px]:gap-2 sm:mt-10 sm:gap-6 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-6 lg:grid-cols-4">
             {pinterestShowcasePosts.slice(0, 3).map((post) => {
               const articleUrl = absoluteUrl(`/blog/${post.slug}`);
               const mediaUrl = post.featuredImage.startsWith("http")
@@ -497,7 +497,7 @@ export default function HomePage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Pin ${post.title} to Pinterest`}
-                      className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-cocoa/20 bg-white/70 px-3 py-1 text-[11px] font-medium text-mocha transition-colors hover:bg-cocoa hover:text-white md:min-h-0 md:min-w-0"
+                      className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-cocoa/20 bg-white/70 px-3 py-1 text-xs font-medium text-mocha transition-colors hover:bg-cocoa hover:text-white md:min-h-0 md:min-w-0"
                     >
                       Pin
                     </a>

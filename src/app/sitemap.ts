@@ -11,19 +11,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "daily" | "weekly" | "monthly";
     priority: number;
   }> = [
-    { path: "/", changeFrequency: "weekly", priority: 1.0 },
-    { path: "/blog", changeFrequency: "weekly", priority: 0.9 },
-    ...CATEGORIES.map((category) => ({
-      path: category.href,
-      changeFrequency: "weekly" as const,
-      priority: 0.85,
-    })),
-    { path: "/about", changeFrequency: "monthly", priority: 0.5 },
-    { path: "/contact", changeFrequency: "monthly", priority: 0.5 },
-    { path: "/affiliate-disclosure", changeFrequency: "monthly", priority: 0.4 },
-    { path: "/privacy-policy", changeFrequency: "monthly", priority: 0.3 },
-    { path: "/terms", changeFrequency: "monthly", priority: 0.3 },
-  ];
+      { path: "/", changeFrequency: "weekly", priority: 1.0 },
+      { path: "/blog", changeFrequency: "weekly", priority: 0.9 },
+      ...CATEGORIES.map((category) => ({
+        path: category.href,
+        changeFrequency: "weekly" as const,
+        priority: 0.85,
+      })),
+      { path: "/about", changeFrequency: "monthly", priority: 0.5 },
+      { path: "/contact", changeFrequency: "monthly", priority: 0.5 },
+      { path: "/affiliate-disclosure", changeFrequency: "monthly", priority: 0.4 },
+      { path: "/privacy-policy", changeFrequency: "monthly", priority: 0.3 },
+      { path: "/terms", changeFrequency: "monthly", priority: 0.3 },
+    ];
 
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: absoluteUrl(route.path),

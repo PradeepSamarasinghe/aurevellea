@@ -22,23 +22,22 @@ export function SectionHeading({
 
   return (
     <div
-      className={`flex flex-col gap-4 border-b border-deep-teal/15 pb-7 ${
-        isCentered
-          ? "items-center text-center"
-          : "md:flex-row md:items-end md:justify-between"
-      }`}
+      className={`flex flex-col gap-4 border-b border-border-subtle pb-6 ${isCentered
+        ? "items-center text-center"
+        : "md:flex-row md:items-end md:justify-between"
+        }`}
     >
       <div className={isCentered ? "max-w-2xl" : "max-w-2xl"}>
         {eyebrow ? (
-          <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-copper-ink sm:text-[11px]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-rose">
             {eyebrow}
           </p>
         ) : null}
-        <h2 className="mt-2 font-serif text-4xl font-normal leading-[1.05] tracking-tight text-deep-teal sm:text-5xl">
+        <h2 className="mt-2 font-serif text-3xl font-normal tracking-tight text-dark-ink sm:text-4xl">
           {title}
         </h2>
         {description ? (
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-deep-teal/75 sm:text-base">
+          <p className="mt-2.5 text-sm leading-relaxed text-dark-ink/75 sm:text-base">
             {description}
           </p>
         ) : null}
@@ -46,10 +45,13 @@ export function SectionHeading({
       {actionLabel && actionHref ? (
         <Link
           href={actionHref}
-          className="inline-flex items-center gap-2 rounded-full border border-deep-teal/40 px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.16em] text-deep-teal hover:border-copper hover:text-copper-ink"
+          className="group inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-warm-brown transition-colors hover:text-dark-ink"
         >
           <span>{actionLabel}</span>
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <ArrowRight
+            className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+            aria-hidden="true"
+          />
         </Link>
       ) : null}
     </div>

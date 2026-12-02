@@ -14,9 +14,8 @@ export function AffiliateDisclosureBanner({
   return (
     <aside
       aria-label="Editorial and affiliate disclosure"
-      className={`border border-blush bg-ivory-soft ${
-        compact ? "px-4 py-3.5 text-xs" : "p-5 text-sm"
-      }`}
+      className={`border border-blush bg-ivory-soft ${compact ? "px-4 py-3.5 text-xs" : "p-5 text-sm"
+        }`}
     >
       <div className="flex items-start gap-3">
         <Info

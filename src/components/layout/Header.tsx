@@ -56,7 +56,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border-subtle bg-ivory/95 backdrop-blur-sm">
       {/* Announcement Bar */}
-      <div className="border-b border-blush/70 bg-dark-ink px-4 py-2 text-center text-[11px] tracking-[0.14em] text-ivory">
+      <div className="border-b border-blush/70 bg-dark-ink px-5 py-2 text-center text-xs tracking-[0.14em] text-ivory">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1">
           <span className="text-ivory/90">{siteConfig.announcementBar.text}</span>
           <Link
@@ -70,7 +70,7 @@ export function Header() {
       </div>
 
       {/* Main Header Row */}
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:h-20 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-6 lg:h-20 lg:px-8">
         {/* Mobile Menu Toggle */}
         <div className="flex items-center lg:hidden">
           <button
@@ -150,7 +150,7 @@ export function Header() {
       {searchOpen ? (
         <div
           id="header-search-bar"
-          className="border-t border-border-subtle bg-ivory-soft px-4 py-4 sm:px-6 lg:px-8"
+          className="border-t border-border-subtle bg-ivory-soft px-5 py-4 sm:px-6 lg:px-8"
         >
           <form
             onSubmit={handleSearchSubmit}
@@ -173,7 +173,7 @@ export function Header() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search outfits, minimal nails, skincare, jewellery..."
                 autoFocus
-                className="w-full border border-border-subtle bg-white py-2.5 pl-10 pr-4 text-sm text-dark-ink placeholder:text-dark-ink/75 focus:border-warm-brown focus:outline-none"
+                className="w-full border border-border-subtle bg-white py-2.5 pl-10 pr-4 text-base text-dark-ink placeholder:text-dark-ink/75 focus:border-warm-brown focus:outline-none sm:text-sm"
               />
             </div>
             <button
@@ -199,7 +199,7 @@ export function Header() {
         <nav
           id="mobile-navigation"
           aria-label="Mobile"
-          className="border-t border-border-subtle bg-ivory px-4 py-6 lg:hidden"
+          className="border-t border-border-subtle bg-ivory px-5 py-6 lg:hidden"
         >
           <ul className="space-y-1">
             {navLinks.map((link) => {
