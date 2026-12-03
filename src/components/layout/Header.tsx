@@ -145,17 +145,47 @@ export function Header() {
         </div>
       </div>
 
-      {/* Expandable Search Bar */}
-      {searchOpen ? (
+      {/* Modern Search Modal Overlay */}
+      <div
+        id="header-search-bar"
+        role="dialog"
+        aria-modal="true"
+        aria-hidden={!searchOpen}
+        aria-label="Search Aurevellea"
+        onClick={() => setSearchOpen(false)}
+        className={`fixed inset-0 z-50 flex items-start justify-center bg-dark-ink/45 px-4 pt-16 backdrop-blur-sm transition-opacity duration-200 ease-out sm:pt-24 ${
+          searchOpen
+            ? "pointer-events-auto opacity-100"
+            : "pointer-events-none opacity-0"
+        }`}
+      >
         <div
-          id="header-search-bar"
-          className="border-t border-border-subtle bg-ivory-soft px-5 py-4 sm:px-6 lg:px-8"
+          onClick={(e) => e.stopPropagation()}
+          className={`w-full max-w-2xl border border-border-subtle bg-ivory p-5 shadow-2xl transition-all duration-200 ease-out sm:p-7 ${
+            searchOpen
+              ? "translate-y-0 scale-100 opacity-100"
+              : "-translate-y-3 scale-[0.98] opacity-0"
+          }`}
         >
+          <div className="mb-4 flex items-center justify-between">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-rose">
+              Search the Journal
+            </span>
+            <button
+              type="button"
+              onClick={() => setSearchOpen(false)}
+              aria-label="Close search"
+              className="inline-flex h-8 w-8 items-center justify-center border border-transparent text-dark-ink/70 transition-colors hover:border-border-subtle hover:bg-white hover:text-dark-ink"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+
           <form
             onSubmit={handleSearchSubmit}
             role="search"
             aria-label="Site search"
-            className="mx-auto flex max-w-3xl items-center gap-3"
+            className="flex flex-col gap-3 sm:flex-row"
           >
             <label htmlFor="header-search-input" className="sr-only">
               Search articles, nail art, outfits, or beauty tips
@@ -171,27 +201,65 @@ export function Header() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search outfits, minimal nails, skincare, jewellery..."
-                autoFocus
-                className="w-full border border-border-subtle bg-white py-2.5 pl-10 pr-4 text-base text-dark-ink placeholder:text-dark-ink/75 focus:border-warm-brown focus:outline-none sm:text-sm"
+                className="w-full border border-border-subtle bg-white py-3 pl-10 pr-4 text-base text-dark-ink placeholder:text-dark-ink/50 focus:border-warm-brown focus:outline-none sm:text-sm"
               />
             </div>
             <button
               type="submit"
-              className="border border-dark-ink bg-dark-ink px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-ivory transition-colors hover:border-warm-brown hover:bg-warm-brown"
+              className="border border-dark-ink bg-dark-ink px-6 py-3 text-xs font-medium uppercase tracking-[0.18em] text-ivory transition-colors hover:border-warm-brown hover:bg-warm-brown"
             >
               Search
             </button>
-            <button
-              type="button"
-              onClick={() => setSearchOpen(false)}
-              aria-label="Close search"
-              className="inline-flex h-10 w-10 items-center justify-center text-dark-ink/70 hover:text-dark-ink"
-            >
-              <X className="h-4 w-4" aria-hidden="true" />
-            </button>
           </form>
+
+          {/* Quick Suggestions */}
+          <div className="mt-5 border-t border-border-subtle pt-4">
+            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-dark-ink/55">
+              Popular Searches
+            </p>
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              {[
+                "Minimal Nails",
+                "Neutral Outfits",
+                "French Manicure",
+                "Jewellery",
+                "Everyday Beauty",
+              ].map((term) => (
+                <button
+                  key={term}
+                  type="button"
+                  onClick={() => {
+                    setSearchOpen(false);
+                    router.push(`/search?q=${encodeURIComponent(term)}`);
+                  }}
+                  className="border border-blush bg-white px-3 py-1.5 text-xs text-warm-brown transition-colors hover:border-warm-brown hover:bg-blush/35"
+                >
+                  {term}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Quick Category Links */}
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle pt-4 text-xs">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              {CATEGORIES.map((category) => (
+                <Link
+                  key={category.slug}
+                  href={category.href}
+                  onClick={() => setSearchOpen(false)}
+                  className="font-medium uppercase tracking-[0.14em] text-dark-ink/70 transition-colors hover:text-warm-brown"
+                >
+                  {category.name}
+                </Link>
+              ))}
+            </div>
+            <span className="hidden text-[11px] text-dark-ink/45 sm:inline">
+              ESC to close
+            </span>
+          </div>
         </div>
-      ) : null}
+      </div>
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen ? (
