@@ -107,11 +107,10 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative py-1 text-xs font-medium uppercase tracking-[0.16em] transition-colors ${
-                  isActive
-                    ? "text-warm-brown"
-                    : "text-dark-ink/80 hover:text-warm-brown"
-                }`}
+                className={`relative py-1 text-xs font-medium uppercase tracking-[0.16em] transition-colors ${isActive
+                  ? "text-warm-brown"
+                  : "text-dark-ink/80 hover:text-warm-brown"
+                  }`}
               >
                 {link.label}
                 {isActive ? (
@@ -209,9 +208,8 @@ export function Header() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className={`flex items-center justify-between border-b border-border-subtle/60 py-3 text-sm font-medium uppercase tracking-[0.15em] ${
-                      isActive ? "text-warm-brown" : "text-dark-ink"
-                    }`}
+                    className={`flex items-center justify-between border-b border-border-subtle/60 py-3 text-sm font-medium uppercase tracking-[0.15em] ${isActive ? "text-warm-brown" : "text-dark-ink"
+                      }`}
                   >
                     <span>{link.label}</span>
                     <ArrowRight
