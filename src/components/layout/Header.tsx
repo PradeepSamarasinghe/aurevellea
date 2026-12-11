@@ -211,53 +211,6 @@ export function Header() {
               Search
             </button>
           </form>
-
-          {/* Quick Suggestions */}
-          <div className="mt-5 border-t border-border-subtle pt-4">
-            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-dark-ink/55">
-              Popular Searches
-            </p>
-            <div className="mt-2.5 flex flex-wrap gap-2">
-              {[
-                "Minimal Nails",
-                "Neutral Outfits",
-                "French Manicure",
-                "Jewellery",
-                "Everyday Beauty",
-              ].map((term) => (
-                <button
-                  key={term}
-                  type="button"
-                  onClick={() => {
-                    setSearchOpen(false);
-                    router.push(`/search?q=${encodeURIComponent(term)}`);
-                  }}
-                  className="border border-blush bg-white px-3 py-1.5 text-xs text-warm-brown transition-colors hover:border-warm-brown hover:bg-blush/35"
-                >
-                  {term}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Quick Category Links */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle pt-4 text-xs">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              {CATEGORIES.map((category) => (
-                <Link
-                  key={category.slug}
-                  href={category.href}
-                  onClick={() => setSearchOpen(false)}
-                  className="font-medium uppercase tracking-[0.14em] text-dark-ink/70 transition-colors hover:text-warm-brown"
-                >
-                  {category.name}
-                </Link>
-              ))}
-            </div>
-            <span className="hidden text-[11px] text-dark-ink/45 sm:inline">
-              ESC to close
-            </span>
-          </div>
         </div>
       </div>
 
