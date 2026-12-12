@@ -5,7 +5,7 @@ Aurevellea uses **Sanity** as its editorial CMS. Published articles are fetched 
 ## 1. Configure Sanity
 
 1. Create a Sanity project and a `production` dataset.
-2. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET`.
+2. Copy `.env.example` to `.env.local` and set the Studio (`SANITY_STUDIO_*`) and website (`NEXT_PUBLIC_SANITY_*`) project ID and dataset variables to the same project values.
 3. Use Node.js 22.22.2 or 24.15.0 (or later patch releases in those LTS lines), matching the Sanity dependency requirements.
 4. Run `npm run sanity:dev` and open the Studio at `http://localhost:3333`.
 5. Add the deployed site URL to the Sanity project's CORS origins.
