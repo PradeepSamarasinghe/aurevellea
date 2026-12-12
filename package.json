@@ -16,7 +16,6 @@
     "sanity:migrate:check": "node scripts/migrate-mdx-to-sanity.mjs --dry-run"
   },
   "dependencies": {
-    "@next/env": "16.4.6",
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/jost": "^5.3.0",
     "@fontsource-variable/playfair-display": "^5.3.0",
