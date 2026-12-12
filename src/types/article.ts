@@ -1,3 +1,5 @@
+import type { PortableTextBlock } from "@portabletext/types";
+
 export type CategorySlug =
   | "fashion"
   | "nail-art"
@@ -42,7 +44,7 @@ export interface TocHeading {
 }
 
 export interface Article extends ArticleSummary {
-  content: string;
+  content: string | PortableTextBlock[];
   headings: TocHeading[];
 }
 

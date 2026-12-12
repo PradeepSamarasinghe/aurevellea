@@ -3,8 +3,8 @@ import { CATEGORIES } from "@/lib/categories";
 import { getAllPosts } from "@/lib/posts";
 import { absoluteUrl } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const posts = getAllPosts();
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getAllPosts();
 
   const staticRoutes: Array<{
     path: string;

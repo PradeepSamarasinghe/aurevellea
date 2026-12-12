@@ -29,8 +29,10 @@ async function SearchResultsLoader({
       ? (resolved.category as CategorySlug)
       : "all";
 
-  const results = searchPosts(query, categoryParam);
-  const suggestedTags = getAllTags();
+  const [results, suggestedTags] = await Promise.all([
+    searchPosts(query, categoryParam),
+    getAllTags(),
+  ]);
 
   return (
     <SearchResultsClient

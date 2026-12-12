@@ -1,51 +1,64 @@
 # Publishing New Articles on Aurevellea
 
-Aurevellea uses local **MDX** files stored in `src/content/posts/`. Every `.mdx` file placed in this directory is automatically discovered, parsed, indexed in search, included in `sitemap.xml`, and rendered at `/blog/<slug>`.
+Aurevellea uses **Sanity** as its editorial CMS. Published articles are fetched from the configured Sanity dataset, rendered at `/blog/<slug>`, included in search and `sitemap.xml`, and refreshed by a signed Sanity webhook. Draft documents remain private to the Studio and are never shown on the public site.
 
-## 1. Create a New Article File
+## 1. Configure Sanity
 
-Create a new file in `src/content/posts/` named with your URL slug, for example:
+1. Create a Sanity project and a `production` dataset.
+2. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET`.
+3. Use Node.js 22.22.2 or 24.15.0 (or later patch releases in those LTS lines), matching the Sanity dependency requirements.
+4. Run `npm run sanity:dev` and open the Studio at `http://localhost:3333`.
+5. Add the deployed site URL to the Sanity project's CORS origins.
 
-`src/content/posts/autumn-trench-coat-outfits.mdx`
+The Studio is deployed separately from the Next.js site. Run `npm run sanity:deploy` to publish it to Sanity's hosted Studio. Use the same Sanity project and dataset values for both the site and Studio.
 
-## 2. Frontmatter Template
+## 2. Migrate the Existing Articles
 
-```mdx
----
-title: "Your Editorial Article Title"
-slug: "autumn-trench-coat-outfits"
-category: "fashion" # Allowed: fashion | nail-art | beauty | accessories | lifestyle
-excerpt: "A concise 1-2 sentence summary shown on article cards and previews."
-featuredImage: "/images/articles/your-image.jpg" # Ideal ratio: 2:3 vertical for Pinterest
-imageAlt: "Descriptive alt text explaining the photograph clearly"
-imageAspect: "portrait"
-author: "Aurevellea Editorial Desk"
-publishedAt: "2026-11-26"
-updatedAt: "2026-11-26" # Optional
-tags:
-  - "trench coat"
-  - "neutral outfits"
-seoTitle: "SEO Title (50-60 chars) | Aurevellea"
-seoDescription: "Compelling meta description (135-155 chars) for search & Pinterest."
-featured: false
-trending: false
-hasAffiliateDisclosure: false
-draftNotice: "Optional editorial review note."
----
+Create a Sanity API token with permission to create documents and upload assets. Add it as `SANITY_API_WRITE_TOKEN` in `.env.local`; never use a `NEXT_PUBLIC_` prefix for this token.
+
+First validate the import without writing anything:
+
+```sh
+npm run sanity:migrate:check
 ```
 
-## 3. Built-In MDX Components
+Then import the eight existing articles and their featured images:
 
-Inside the article body you can use standard Markdown (`##` and `###` headings automatically populate the Table of Contents) as well as Aurevellea's editorial components:
+```sh
+npm run sanity:migrate
+```
 
-- `<EditorialProductGrid>...</EditorialProductGrid>`
-- `<AffiliateProductCard name="..." categoryLabel="..." description="..." price="..." affiliateUrl="..." />` (omit `price` and `affiliateUrl` until confirmed/approved)
-- `<ProductComparisonTable caption="..." headers={[...]} rows={[[...]]} />`
-- `<EditorialCallout title="...">...</EditorialCallout>`
-- `<EditorialImage src="/images/..." alt="..." caption="..." />`
+Migration is idempotent and creates every article with **Website visibility: Draft**. Existing review notes are copied into a private editorial field, not displayed to readers. Product card placeholders and comparison tables are converted to readable text; inspect the imported body and replace placeholders with approved editorial content and images before publishing. The migration deliberately stops if a document contains unsupported MDX rather than silently dropping it.
 
-## 4. Images & Replacement Checklist
+## 3. Review and Publish
 
-Current local images live in `public/images/` and `public/images/articles/`.
-Replace the two editorial SVG placeholders (`everyday-beauty-essentials.svg` and `french-manicure-ideas.svg`)—or any generated starter JPGs—with your own verified brand photography when ready, and update `featuredImage` and `imageAlt` in the article frontmatter.
+In Sanity Studio:
 
+1. Open an imported article and review its text, featured image, alternative text, category, dates, and SEO fields.
+2. Replace any editorial placeholders and confirm you have rights to all images and claims.
+3. Clear or update the private editorial review note.
+4. Change **Website visibility** to **Published** and publish the Sanity document.
+
+The public website queries only published articles whose publication date is not in the future. Do not mark an article published until it is approved.
+
+## 4. Configure Production Revalidation
+
+Generate a long random secret and set it as `SANITY_REVALIDATE_SECRET` in the production host's environment. In Sanity's project dashboard, create a webhook with:
+
+- URL: `https://YOUR_DOMAIN/api/sanity/revalidate`
+- Dataset: `production`
+- Trigger on create, update, and delete
+- Filter: `_type == "article"`
+- Projection: `{_type}`
+- HTTP method: `POST`
+- Secret: the same `SANITY_REVALIDATE_SECRET`
+
+Deploy the site after setting its public Sanity project ID and dataset. The webhook invalidates cached article data and the sitemap after a Sanity change. Without the webhook, cached content can remain stale for up to the configured cache lifetime.
+
+## 5. Write Future Articles
+
+Create and edit articles in the Sanity Studio. Use the **Article body** rich-text editor for headings, paragraphs, lists, quotes, and links. Add a featured image, descriptive alt text, excerpt, category, slug, publication date, and SEO fields. Save as a draft while reviewing; switch **Website visibility** to **Published** only when ready.
+
+No code change or site rebuild is required for each article after Sanity and the production webhook are configured.
+
+The original files in `src/content/posts/` are retained as a fallback and migration source. Once Sanity is configured in the app environment, Sanity becomes the article source.

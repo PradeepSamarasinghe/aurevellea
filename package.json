@@ -2,26 +2,41 @@
   "name": "aurevellea",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sanity:dev": "sanity dev --port 3333",
+    "sanity:deploy": "sanity deploy",
+    "sanity:migrate": "node scripts/migrate-mdx-to-sanity.mjs",
+    "sanity:migrate:check": "node scripts/migrate-mdx-to-sanity.mjs --dry-run"
   },
   "dependencies": {
+    "@next/env": "16.4.6",
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/jost": "^5.3.0",
     "@fontsource-variable/playfair-display": "^5.3.0",
     "@fontsource/marcellus": "^5.3.0",
     "@mdx-js/mdx": "^3.1.1",
+    "@portabletext/markdown": "^2.9.7",
+    "@portabletext/react": "^8.0.2",
+    "@portabletext/types": "^4.0.3",
     "@tailwindcss/postcss": "^4.3.5",
+    "@sanity/client": "^7.28.0",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.81.0",
     "next": "16.4.6",
+    "next-sanity": "^13.5.2",
     "postcss": "^8.5.33",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "remark-gfm": "^4.0.1"
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remark-gfm": "^4.0.1",
+    "sanity": "^6.28.2",
+    "styled-components": "^6.1.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

@@ -1,6 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import type { PortableTextBlock } from "@portabletext/types";
+import {
+  fetchSanityArticleBySlug,
+  fetchSanityArticleSummaries,
+  isSanityConfigured,
+  type SanityArticle,
+  type SanityArticleSummary,
+} from "@/lib/sanity";
 import type {
   Article,
   ArticleFrontmatter,
@@ -131,43 +139,170 @@ function toSummary(article: Article): ArticleSummary {
   return summary;
 }
 
-export function getAllPosts(): ArticleSummary[] {
+function portableTextToString(blocks: PortableTextBlock[]): string {
+  return blocks
+    .map((block) => {
+      if (block._type !== "block" || !("children" in block)) return "";
+      return block.children
+        .map((child) => ("text" in child ? child.text : ""))
+        .join("");
+    })
+    .filter(Boolean)
+    .join(" ");
+}
+
+function wordStats(text: string): { readingTime: string; wordCount: number } {
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  return {
+    readingTime: `${Math.max(1, Math.ceil(words / 210))} min read`,
+    wordCount: words,
+  };
+}
+
+function isCategorySlug(value: string): value is CategorySlug {
+  return [
+    "fashion",
+    "nail-art",
+    "beauty",
+    "accessories",
+    "lifestyle",
+  ].includes(value);
+}
+
+function toSanitySummary(post: SanityArticleSummary): ArticleSummary {
+  if (
+    !post.slug ||
+    !post.title ||
+    !post.excerpt ||
+    !post.featuredImage ||
+    !post.imageAlt ||
+    !post.author ||
+    !post.publishedAt ||
+    !isCategorySlug(post.category)
+  ) {
+    throw new Error(
+      `Sanity article "${post.slug || post.title || "unknown"}" is missing required published fields.`
+    );
+  }
+
+  const stats = wordStats(post.searchText || "");
+  return {
+    slug: post.slug,
+    title: post.title,
+    category: post.category,
+    excerpt: post.excerpt,
+    featuredImage: post.featuredImage,
+    imageAlt: post.imageAlt,
+    imageAspect: post.imageAspect || "portrait",
+    author: post.author,
+    publishedAt: post.publishedAt,
+    updatedAt: post.updatedAt,
+    readingTime: stats.readingTime,
+    tags: post.tags || [],
+    seoTitle: post.seoTitle || post.title,
+    seoDescription: post.seoDescription || post.excerpt,
+    featured: Boolean(post.featured),
+    trending: Boolean(post.trending),
+    hasAffiliateDisclosure: Boolean(post.hasAffiliateDisclosure),
+    wordCount: stats.wordCount,
+  };
+}
+
+function extractPortableTextHeadings(
+  blocks: PortableTextBlock[]
+): TocHeading[] {
+  const headings: TocHeading[] = [];
+  const seen = new Map<string, number>();
+
+  for (const block of blocks) {
+    if (
+      block._type !== "block" ||
+      !("children" in block) ||
+      (block.style !== "h2" && block.style !== "h3")
+    ) {
+      continue;
+    }
+
+    const text = block.children
+      .map((child) => ("text" in child ? child.text : ""))
+      .join("")
+      .trim();
+    const baseId = slugifyHeading(text);
+    if (!baseId) continue;
+
+    const count = seen.get(baseId) ?? 0;
+    seen.set(baseId, count + 1);
+    headings.push({
+      id: count === 0 ? baseId : `${baseId}-${count}`,
+      text,
+      level: block.style === "h2" ? 2 : 3,
+    });
+  }
+
+  return headings;
+}
+
+function toSanityArticle(post: SanityArticle): Article {
+  const summary = toSanitySummary(post);
+  return {
+    ...summary,
+    content: post.content,
+    headings: extractPortableTextHeadings(post.content),
+  };
+}
+
+export async function getAllPosts(): Promise<ArticleSummary[]> {
+  if (isSanityConfigured()) {
+    return (await fetchSanityArticleSummaries()).map(toSanitySummary);
+  }
   return getAllArticleObjects().map(toSummary);
 }
 
-export function getPostBySlug(slug: string): Article | null {
+export async function getPostBySlug(slug: string): Promise<Article | null> {
+  if (isSanityConfigured()) {
+    const post = await fetchSanityArticleBySlug(slug);
+    return post ? toSanityArticle(post) : null;
+  }
   const articles = getAllArticleObjects();
   return articles.find((article) => article.slug === slug) ?? null;
 }
 
-export function getPostsByCategory(category: CategorySlug): ArticleSummary[] {
-  return getAllPosts().filter((post) => post.category === category);
+export async function getPostsByCategory(
+  category: CategorySlug
+): Promise<ArticleSummary[]> {
+  return (await getAllPosts()).filter((post) => post.category === category);
 }
 
-export function getFeaturedPosts(limit = 4): ArticleSummary[] {
-  const posts = getAllPosts();
+export async function getFeaturedPosts(
+  limit = 4
+): Promise<ArticleSummary[]> {
+  const posts = await getAllPosts();
   const featured = posts.filter((post) => post.featured);
   return (featured.length > 0 ? featured : posts).slice(0, limit);
 }
 
-export function getTrendingPosts(limit = 4): ArticleSummary[] {
-  const posts = getAllPosts();
+export async function getTrendingPosts(limit = 4): Promise<ArticleSummary[]> {
+  const posts = await getAllPosts();
   const trending = posts.filter((post) => post.trending);
   return (trending.length > 0 ? trending : posts).slice(0, limit);
 }
 
-export function getLatestPosts(limit?: number): ArticleSummary[] {
-  const posts = getAllPosts();
+export async function getLatestPosts(
+  limit?: number
+): Promise<ArticleSummary[]> {
+  const posts = await getAllPosts();
   return typeof limit === "number" ? posts.slice(0, limit) : posts;
 }
 
-export function getRelatedPosts(
+export async function getRelatedPosts(
   currentSlug: string,
   category: CategorySlug,
   tags: string[] = [],
   limit = 3
-): ArticleSummary[] {
-  const others = getAllPosts().filter((post) => post.slug !== currentSlug);
+): Promise<ArticleSummary[]> {
+  const others = (await getAllPosts()).filter(
+    (post) => post.slug !== currentSlug
+  );
   const tagSet = new Set(tags.map((t) => t.toLowerCase()));
 
   const scored = others.map((post) => {
@@ -190,11 +325,11 @@ export function getRelatedPosts(
   return scored.slice(0, limit).map((item) => item.post);
 }
 
-export function getAdjacentPosts(slug: string): {
+export async function getAdjacentPosts(slug: string): Promise<{
   previous: ArticleSummary | null;
   next: ArticleSummary | null;
-} {
-  const posts = getAllPosts();
+}> {
+  const posts = await getAllPosts();
   const index = posts.findIndex((post) => post.slug === slug);
   if (index === -1) {
     return { previous: null, next: null };
@@ -206,36 +341,52 @@ export function getAdjacentPosts(slug: string): {
   };
 }
 
-export function searchPosts(
+export async function searchPosts(
   query: string,
   category?: CategorySlug | "all"
-): ArticleSummary[] {
+): Promise<ArticleSummary[]> {
   const normalizedQuery = query.trim().toLowerCase();
-  let pool = getAllArticleObjects();
+  const pool = isSanityConfigured()
+    ? (await fetchSanityArticleSummaries()).map((post) => ({
+        ...toSanitySummary(post),
+        searchText: post.searchText || "",
+      }))
+    : getAllArticleObjects().map((article) => ({
+        ...toSummary(article),
+        searchText:
+          typeof article.content === "string"
+            ? article.content
+            : portableTextToString(article.content),
+      }));
 
   if (category && category !== "all") {
-    pool = pool.filter((article) => article.category === category);
+    const filtered = pool.filter((article) => article.category === category);
+    return searchArticlePool(filtered, normalizedQuery);
   }
 
-  if (!normalizedQuery) {
-    return pool.map(toSummary);
-  }
+  return searchArticlePool(pool, normalizedQuery);
+}
+
+function searchArticlePool(
+  pool: Array<ArticleSummary & { searchText: string }>,
+  normalizedQuery: string
+): ArticleSummary[] {
+  if (!normalizedQuery) return pool;
 
   const terms = normalizedQuery.split(/\s+/).filter(Boolean);
-
-  const matched = pool
+  return pool
     .map((article) => {
       const title = article.title.toLowerCase();
       const excerpt = article.excerpt.toLowerCase();
-      const cat = article.category.toLowerCase();
+      const category = article.category.toLowerCase();
       const tags = article.tags.join(" ").toLowerCase();
-      const body = article.content.toLowerCase();
-
+      const body = article.searchText.toLowerCase();
       let score = 0;
+
       for (const term of terms) {
         if (title.includes(term)) score += 6;
         if (tags.includes(term)) score += 4;
-        if (cat.includes(term)) score += 3;
+        if (category.includes(term)) score += 3;
         if (excerpt.includes(term)) score += 2;
         if (body.includes(term)) score += 1;
       }
@@ -243,14 +394,17 @@ export function searchPosts(
       return { article, score };
     })
     .filter((entry) => entry.score > 0)
-    .sort((a, b) => b.score - a.score);
-
-  return matched.map((entry) => toSummary(entry.article));
+    .sort((a, b) => b.score - a.score)
+    .map(({ article }) => {
+      const { searchText: _searchText, ...summary } = article;
+      void _searchText;
+      return summary;
+    });
 }
 
-export function getAllTags(): string[] {
+export async function getAllTags(): Promise<string[]> {
   const tagMap = new Map<string, string>();
-  for (const post of getAllPosts()) {
+  for (const post of await getAllPosts()) {
     for (const tag of post.tags) {
       const key = tag.toLowerCase();
       if (!tagMap.has(key)) {

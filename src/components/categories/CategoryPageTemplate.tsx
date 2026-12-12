@@ -14,12 +14,12 @@ interface CategoryPageTemplateProps {
   visualFocus?: boolean;
 }
 
-export function CategoryPageTemplate({
+export async function CategoryPageTemplate({
   category,
   editorialNote,
   visualFocus = false,
 }: CategoryPageTemplateProps) {
-  const articles = getPostsByCategory(category.slug);
+  const articles = await getPostsByCategory(category.slug);
   const featured = articles.filter((article) => article.featured);
   const featuredLead = featured[0] ?? articles[0] ?? null;
 

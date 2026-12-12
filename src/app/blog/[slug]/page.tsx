@@ -23,9 +23,12 @@ import {
   buildBreadcrumbJsonLd,
 } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
+import { isSanityConfigured } from "@/lib/sanity";
 
-export async function generateStaticParams() {
-  return getAllPosts().map((post) => ({ slug: post.slug }));
+export async function generateStaticParams(): Promise<{ slug: string }[]> {
+  const posts = await getAllPosts();
+  if (posts.length > 0) return posts.map((post) => ({ slug: post.slug }));
+  return isSanityConfigured() ? [{ slug: "__sanity_empty__" }] : [];
 }
 
 export async function generateMetadata({
@@ -34,7 +37,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const article = getPostBySlug(slug);
+  const article = await getPostBySlug(slug);
   if (!article) {
     return {
       title: "Article Not Found | Aurevellea",
@@ -49,20 +52,18 @@ export default async function ArticlePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const article = getPostBySlug(slug);
+  const article = await getPostBySlug(slug);
 
   if (!article) {
     notFound();
   }
 
   const category = CATEGORY_MAP[article.category];
-  const relatedPosts = getRelatedPosts(
-    article.slug,
-    article.category,
-    article.tags,
-    3
-  );
-  const { previous, next } = getAdjacentPosts(article.slug);
+  const [relatedPosts, adjacentPosts] = await Promise.all([
+    getRelatedPosts(article.slug, article.category, article.tags, 3),
+    getAdjacentPosts(article.slug),
+  ]);
+  const { previous, next } = adjacentPosts;
 
   const canonicalArticleUrl = absoluteUrl(`/blog/${article.slug}`);
   const ogImageUrl = article.featuredImage.startsWith("http")

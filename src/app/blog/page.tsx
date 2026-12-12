@@ -17,9 +17,12 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/blog",
 });
 
-export default function BlogPage() {
-  const allPosts = getAllPosts();
-  const leadFeatured = getFeaturedPosts(1)[0] ?? allPosts[0] ?? null;
+export default async function BlogPage() {
+  const [allPosts, featuredPosts] = await Promise.all([
+    getAllPosts(),
+    getFeaturedPosts(1),
+  ]);
+  const leadFeatured = featuredPosts[0] ?? allPosts[0] ?? null;
   const leadCategory = leadFeatured
     ? CATEGORY_MAP[leadFeatured.category]
     : null;

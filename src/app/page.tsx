@@ -107,11 +107,14 @@ const SOFT_CARDS =
 const COMPACT_ARTICLE_CARDS =
   "[&_article>a]:aspect-[4/5] md:[&_article>a]:aspect-[2/3] [&_article>div]:p-2.5 sm:[&_article>div]:p-3 md:[&_article>div]:p-5 [&_article_p]:hidden sm:[&_article_p]:block [&_article_a]:focus-visible:outline-none [&_article_a]:focus-visible:ring-2 [&_article_a]:focus-visible:ring-cocoa [&_article_a]:focus-visible:ring-offset-2 [&_article_a]:focus-visible:ring-offset-milk";
 
-export default function HomePage() {
-  const featuredPosts = getFeaturedPosts(3);
-  const latestPosts = getLatestPosts(6);
-  const trendingPosts = getTrendingPosts(4);
-  const pinterestShowcasePosts = getLatestPosts(4);
+export default async function HomePage() {
+  const [featuredPosts, latestPosts, trendingPosts, pinterestShowcasePosts] =
+    await Promise.all([
+      getFeaturedPosts(3),
+      getLatestPosts(6),
+      getTrendingPosts(4),
+      getLatestPosts(4),
+    ]);
 
   const taglineParts = siteConfig.tagline.split(/(?<=\.)\s+/);
   const firstWords = (taglineParts[0] ?? "").split(" ");
