@@ -37,6 +37,24 @@ export interface ArticleSummary extends ArticleFrontmatter {
   wordCount: number;
 }
 
+export interface ArticleImageBlock {
+  _type: "image";
+  _key?: string;
+  alt: string;
+  caption?: string;
+  asset?: {
+    url: string;
+    metadata?: {
+      dimensions?: {
+        width: number;
+        height: number;
+      };
+    };
+  };
+}
+
+export type ArticleBodyBlock = PortableTextBlock | ArticleImageBlock;
+
 export interface TocHeading {
   id: string;
   text: string;
@@ -44,7 +62,7 @@ export interface TocHeading {
 }
 
 export interface Article extends ArticleSummary {
-  content: string | PortableTextBlock[];
+  content: string | ArticleBodyBlock[];
   headings: TocHeading[];
 }
 

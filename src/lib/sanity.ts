@@ -1,8 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { createClient } from "next-sanity";
-import type { CategorySlug } from "@/types/article";
-import type { PortableTextBlock } from "@portabletext/types";
+import type { ArticleBodyBlock, CategorySlug } from "@/types/article";
 
 export const SANITY_ARTICLES_CACHE_TAG = "sanity-articles";
 
@@ -46,7 +45,7 @@ export interface SanityArticleSummary {
 }
 
 export interface SanityArticle extends SanityArticleSummary {
-  content: PortableTextBlock[];
+  content: ArticleBodyBlock[];
 }
 
 const summaryFields = `
@@ -95,7 +94,16 @@ export async function fetchSanityArticleBySlug(
     `*[${publishedFilter} && slug.current == $slug][0] {
       ${summaryFields}
       "searchText": pt::text(body),
-      "content": body
+      "content": body[]{
+        ...,
+        _type == "image" => {
+          ...,
+          "asset": asset->{
+            url,
+            metadata{dimensions{width, height}}
+          }
+        }
+      }
     }`,
     { slug }
   );

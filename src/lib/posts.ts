@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import type { PortableTextBlock } from "@portabletext/types";
 import {
   fetchSanityArticleBySlug,
   fetchSanityArticleSummaries,
@@ -11,6 +10,7 @@ import {
 } from "@/lib/sanity";
 import type {
   Article,
+  ArticleBodyBlock,
   ArticleFrontmatter,
   ArticleSummary,
   CategorySlug,
@@ -139,7 +139,7 @@ function toSummary(article: Article): ArticleSummary {
   return summary;
 }
 
-function portableTextToString(blocks: PortableTextBlock[]): string {
+function portableTextToString(blocks: ArticleBodyBlock[]): string {
   return blocks
     .map((block) => {
       if (block._type !== "block" || !("children" in block)) return "";
@@ -209,19 +209,16 @@ function toSanitySummary(post: SanityArticleSummary): ArticleSummary {
 }
 
 function extractPortableTextHeadings(
-  blocks: PortableTextBlock[]
+  blocks: ArticleBodyBlock[]
 ): TocHeading[] {
   const headings: TocHeading[] = [];
   const seen = new Map<string, number>();
 
   for (const block of blocks) {
-    if (
-      block._type !== "block" ||
-      !("children" in block) ||
-      (block.style !== "h2" && block.style !== "h3")
-    ) {
+    if (block._type !== "block" || !("children" in block)) {
       continue;
     }
+    if (block.style !== "h2" && block.style !== "h3") continue;
 
     const text = block.children
       .map((child) => ("text" in child ? child.text : ""))

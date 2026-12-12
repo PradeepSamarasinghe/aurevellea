@@ -133,6 +133,24 @@ export const article = defineType({
             ],
           },
         },
+        {
+          type: "image",
+          options: { hotspot: true },
+          fields: [
+            defineField({
+              name: "alt",
+              title: "Alternative text",
+              type: "string",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "caption",
+              title: "Image caption",
+              type: "text",
+              rows: 2,
+            }),
+          ],
+        },
       ],
       validation: (rule) => rule.required().min(1),
     }),

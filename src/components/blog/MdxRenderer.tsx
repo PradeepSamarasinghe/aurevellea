@@ -5,10 +5,11 @@ import { evaluate } from "@mdx-js/mdx";
 import {
   PortableText,
   type PortableTextComponents,
+  type PortableTextTypeComponentProps,
 } from "@portabletext/react";
-import type { PortableTextBlock } from "@portabletext/types";
 import remarkGfm from "remark-gfm";
 import { slugifyHeading } from "@/lib/posts";
+import type { ArticleBodyBlock, ArticleImageBlock } from "@/types/article";
 import {
   AffiliateProductCard,
   EditorialProductGrid,
@@ -77,7 +78,38 @@ function EditorialImage({
 }
 
 interface MdxRendererProps {
-  source: string | PortableTextBlock[];
+  source: string | ArticleBodyBlock[];
+}
+
+function PortableTextImage({
+  value,
+}: PortableTextTypeComponentProps<ArticleImageBlock>) {
+  const { url } = value.asset ?? {};
+  const { width, height } = value.asset?.metadata?.dimensions ?? {};
+
+  if (!url || !value.alt || !width || !height) {
+    throw new Error(
+      "Sanity article image blocks require an uploaded image, dimensions, and alternative text."
+    );
+  }
+
+  return (
+    <figure className="my-8">
+      <Image
+        src={url}
+        alt={value.alt}
+        width={width}
+        height={height}
+        sizes="(max-width: 768px) 100vw, 640px"
+        className="h-auto w-full"
+      />
+      {value.caption ? (
+        <figcaption className="mt-2.5 text-xs italic text-dark-ink/75">
+          {value.caption}
+        </figcaption>
+      ) : null}
+    </figure>
+  );
 }
 
 export async function MdxRenderer({ source }: MdxRendererProps) {
@@ -94,6 +126,11 @@ export async function MdxRenderer({ source }: MdxRendererProps) {
       block: {
         h2: ({ children }) => <h2 id={nextHeadingId(children)}>{children}</h2>,
         h3: ({ children }) => <h3 id={nextHeadingId(children)}>{children}</h3>,
+      },
+      types: {
+        image: (props: PortableTextTypeComponentProps<ArticleImageBlock>) => (
+          <PortableTextImage {...props} />
+        ),
       },
       marks: {
         link: ({ children, value }) => {

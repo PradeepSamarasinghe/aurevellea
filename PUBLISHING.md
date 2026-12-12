@@ -57,7 +57,7 @@ Deploy the site after setting its public Sanity project ID and dataset. The webh
 
 ## 5. Write Future Articles
 
-Create and edit articles in the Sanity Studio. Use the **Article body** rich-text editor for headings, paragraphs, lists, quotes, and links. Add a featured image, descriptive alt text, excerpt, category, slug, publication date, and SEO fields. Save as a draft while reviewing; switch **Website visibility** to **Published** only when ready.
+Create and edit articles in the Sanity Studio. Use the **Article body** rich-text editor for headings, paragraphs, lists, quotes, and links. To place several images throughout an article, insert an image block where it belongs, upload the image, add descriptive alt text and an optional caption, then continue with the related paragraphs and headings. This creates a flowing, illustrated article like the supplied design reference; the featured image remains the main article image. Add an excerpt, category, slug, publication date, and SEO fields. Save as a draft while reviewing; switch **Website visibility** to **Published** only when ready.
 
 No code change or site rebuild is required for each article after Sanity and the production webhook are configured.
 
