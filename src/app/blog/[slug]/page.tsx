@@ -23,12 +23,12 @@ import {
   buildBreadcrumbJsonLd,
 } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
-import { isSanityConfigured } from "@/lib/sanity";
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const posts = await getAllPosts();
-  if (posts.length > 0) return posts.map((post) => ({ slug: post.slug }));
-  return isSanityConfigured() ? [{ slug: "__sanity_empty__" }] : [];
+  return posts.length > 0
+    ? posts.map((post) => ({ slug: post.slug }))
+    : [{ slug: "__no_mdx_posts__" }];
 }
 
 export async function generateMetadata({

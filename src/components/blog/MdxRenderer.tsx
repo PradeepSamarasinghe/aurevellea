@@ -2,14 +2,8 @@ import React from "react";
 import Image from "next/image";
 import * as runtime from "react/jsx-runtime";
 import { evaluate } from "@mdx-js/mdx";
-import {
-  PortableText,
-  type PortableTextComponents,
-  type PortableTextTypeComponentProps,
-} from "@portabletext/react";
 import remarkGfm from "remark-gfm";
 import { slugifyHeading } from "@/lib/posts";
-import type { ArticleBodyBlock, ArticleImageBlock } from "@/types/article";
 import {
   AffiliateProductCard,
   EditorialProductGrid,
@@ -78,84 +72,10 @@ function EditorialImage({
 }
 
 interface MdxRendererProps {
-  source: string | ArticleBodyBlock[];
-}
-
-function PortableTextImage({
-  value,
-}: PortableTextTypeComponentProps<ArticleImageBlock>) {
-  const { url } = value.asset ?? {};
-  const { width, height } = value.asset?.metadata?.dimensions ?? {};
-
-  if (!url || !value.alt || !width || !height) {
-    throw new Error(
-      "Sanity article image blocks require an uploaded image, dimensions, and alternative text."
-    );
-  }
-
-  return (
-    <figure className="my-8">
-      <Image
-        src={url}
-        alt={value.alt}
-        width={width}
-        height={height}
-        sizes="(max-width: 768px) 100vw, 640px"
-        className="h-auto w-full"
-      />
-      {value.caption ? (
-        <figcaption className="mt-2.5 text-xs italic text-dark-ink/75">
-          {value.caption}
-        </figcaption>
-      ) : null}
-    </figure>
-  );
+  source: string;
 }
 
 export async function MdxRenderer({ source }: MdxRendererProps) {
-  if (Array.isArray(source)) {
-    const seenIds = new Map<string, number>();
-    const nextHeadingId = (children: React.ReactNode) => {
-      const base = slugifyHeading(getTextContent(children));
-      if (!base) return undefined;
-      const count = seenIds.get(base) ?? 0;
-      seenIds.set(base, count + 1);
-      return count === 0 ? base : `${base}-${count}`;
-    };
-    const portableTextComponents: PortableTextComponents = {
-      block: {
-        h2: ({ children }) => <h2 id={nextHeadingId(children)}>{children}</h2>,
-        h3: ({ children }) => <h3 id={nextHeadingId(children)}>{children}</h3>,
-      },
-      types: {
-        image: (props: PortableTextTypeComponentProps<ArticleImageBlock>) => (
-          <PortableTextImage {...props} />
-        ),
-      },
-      marks: {
-        link: ({ children, value }) => {
-          const href = safeHref(value?.href);
-          return href ? (
-            <a
-              href={href}
-              rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-            >
-              {children}
-            </a>
-          ) : (
-            <>{children}</>
-          );
-        },
-      },
-    };
-
-    return (
-      <div className="editorial-prose">
-        <PortableText value={source} components={portableTextComponents} />
-      </div>
-    );
-  }
-
   const seenIds = new Map<string, number>();
 
   const nextHeadingId = (children: React.ReactNode) => {
@@ -201,22 +121,5 @@ export async function MdxRenderer({ source }: MdxRendererProps) {
       <MdxContent components={components} />
     </div>
   );
-}
-
-function safeHref(value: unknown): string | null {
-  if (typeof value !== "string") return null;
-  if (
-    (value.startsWith("/") && !value.startsWith("//")) ||
-    value.startsWith("#")
-  ) {
-    return value;
-  }
-
-  try {
-    const url = new URL(value);
-    return ["http:", "https:", "mailto:"].includes(url.protocol) ? value : null;
-  } catch {
-    return null;
-  }
 }
 

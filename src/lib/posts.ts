@@ -1,16 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import {
-  fetchSanityArticleBySlug,
-  fetchSanityArticleSummaries,
-  isSanityConfigured,
-  type SanityArticle,
-  type SanityArticleSummary,
-} from "@/lib/sanity";
 import type {
   Article,
-  ArticleBodyBlock,
   ArticleFrontmatter,
   ArticleSummary,
   CategorySlug,
@@ -139,127 +131,11 @@ function toSummary(article: Article): ArticleSummary {
   return summary;
 }
 
-function portableTextToString(blocks: ArticleBodyBlock[]): string {
-  return blocks
-    .map((block) => {
-      if (block._type !== "block" || !("children" in block)) return "";
-      return block.children
-        .map((child) => ("text" in child ? child.text : ""))
-        .join("");
-    })
-    .filter(Boolean)
-    .join(" ");
-}
-
-function wordStats(text: string): { readingTime: string; wordCount: number } {
-  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-  return {
-    readingTime: `${Math.max(1, Math.ceil(words / 210))} min read`,
-    wordCount: words,
-  };
-}
-
-function isCategorySlug(value: string): value is CategorySlug {
-  return [
-    "fashion",
-    "nail-art",
-    "beauty",
-    "accessories",
-    "lifestyle",
-  ].includes(value);
-}
-
-function toSanitySummary(post: SanityArticleSummary): ArticleSummary {
-  if (
-    !post.slug ||
-    !post.title ||
-    !post.excerpt ||
-    !post.featuredImage ||
-    !post.imageAlt ||
-    !post.author ||
-    !post.publishedAt ||
-    !isCategorySlug(post.category)
-  ) {
-    throw new Error(
-      `Sanity article "${post.slug || post.title || "unknown"}" is missing required published fields.`
-    );
-  }
-
-  const stats = wordStats(post.searchText || "");
-  return {
-    slug: post.slug,
-    title: post.title,
-    category: post.category,
-    excerpt: post.excerpt,
-    featuredImage: post.featuredImage,
-    imageAlt: post.imageAlt,
-    imageAspect: post.imageAspect || "portrait",
-    author: post.author,
-    publishedAt: post.publishedAt,
-    updatedAt: post.updatedAt,
-    readingTime: stats.readingTime,
-    tags: post.tags || [],
-    seoTitle: post.seoTitle || post.title,
-    seoDescription: post.seoDescription || post.excerpt,
-    featured: Boolean(post.featured),
-    trending: Boolean(post.trending),
-    hasAffiliateDisclosure: Boolean(post.hasAffiliateDisclosure),
-    wordCount: stats.wordCount,
-  };
-}
-
-function extractPortableTextHeadings(
-  blocks: ArticleBodyBlock[]
-): TocHeading[] {
-  const headings: TocHeading[] = [];
-  const seen = new Map<string, number>();
-
-  for (const block of blocks) {
-    if (block._type !== "block" || !("children" in block)) {
-      continue;
-    }
-    if (block.style !== "h2" && block.style !== "h3") continue;
-
-    const text = block.children
-      .map((child) => ("text" in child ? child.text : ""))
-      .join("")
-      .trim();
-    const baseId = slugifyHeading(text);
-    if (!baseId) continue;
-
-    const count = seen.get(baseId) ?? 0;
-    seen.set(baseId, count + 1);
-    headings.push({
-      id: count === 0 ? baseId : `${baseId}-${count}`,
-      text,
-      level: block.style === "h2" ? 2 : 3,
-    });
-  }
-
-  return headings;
-}
-
-function toSanityArticle(post: SanityArticle): Article {
-  const summary = toSanitySummary(post);
-  return {
-    ...summary,
-    content: post.content,
-    headings: extractPortableTextHeadings(post.content),
-  };
-}
-
 export async function getAllPosts(): Promise<ArticleSummary[]> {
-  if (isSanityConfigured()) {
-    return (await fetchSanityArticleSummaries()).map(toSanitySummary);
-  }
   return getAllArticleObjects().map(toSummary);
 }
 
 export async function getPostBySlug(slug: string): Promise<Article | null> {
-  if (isSanityConfigured()) {
-    const post = await fetchSanityArticleBySlug(slug);
-    return post ? toSanityArticle(post) : null;
-  }
   const articles = getAllArticleObjects();
   return articles.find((article) => article.slug === slug) ?? null;
 }
@@ -343,18 +219,10 @@ export async function searchPosts(
   category?: CategorySlug | "all"
 ): Promise<ArticleSummary[]> {
   const normalizedQuery = query.trim().toLowerCase();
-  const pool = isSanityConfigured()
-    ? (await fetchSanityArticleSummaries()).map((post) => ({
-        ...toSanitySummary(post),
-        searchText: post.searchText || "",
-      }))
-    : getAllArticleObjects().map((article) => ({
-        ...toSummary(article),
-        searchText:
-          typeof article.content === "string"
-            ? article.content
-            : portableTextToString(article.content),
-      }));
+  const pool = getAllArticleObjects().map((article) => ({
+    ...toSummary(article),
+    searchText: article.content,
+  }));
 
   if (category && category !== "all") {
     const filtered = pool.filter((article) => article.category === category);
