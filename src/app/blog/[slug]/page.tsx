@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Calendar, Clock, User } from "lucide-react";
 import { AffiliateDisclosureBanner } from "@/components/affiliate/AffiliateDisclosureBanner";
 import { ArticleCard, formatEditorialDate } from "@/components/blog/ArticleCard";
+import { BackToTopButton } from "@/components/blog/BackToTopButton";
+import { LeaveAReply } from "@/components/blog/LeaveAReply";
 import { MdxRenderer } from "@/components/blog/MdxRenderer";
 import { ShareButtons } from "@/components/blog/ShareButtons";
 import { TableOfContents } from "@/components/blog/TableOfContents";
@@ -23,12 +25,14 @@ import {
   buildBreadcrumbJsonLd,
 } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
-import { isSanityConfigured } from "@/lib/sanity";
+
+export const instant = false;
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const posts = await getAllPosts();
-  if (posts.length > 0) return posts.map((post) => ({ slug: post.slug }));
-  return isSanityConfigured() ? [{ slug: "__sanity_empty__" }] : [];
+  return posts.length > 0
+    ? posts.map((post) => ({ slug: post.slug }))
+    : [{ slug: "__no_mdx_posts__" }];
 }
 
 export async function generateMetadata({
@@ -76,9 +80,7 @@ export default async function ArticlePage({
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Journal", path: "/blog" },
           { name: category.name, path: category.href },
-          { name: article.title, path: `/blog/${article.slug}` },
         ])}
       />
 
@@ -89,7 +91,6 @@ export default async function ArticlePage({
             items={[
               { name: "Home", href: "/" },
               { name: category.name, href: category.href },
-              { name: article.title },
             ]}
           />
 
@@ -156,7 +157,7 @@ export default async function ArticlePage({
           {/* Article Column */}
           <div className="lg:col-span-8">
             {/* Featured 2:3 Portrait Image */}
-            <figure className="mb-8">
+            <figure className="mb-7">
               <div className="relative mx-auto aspect-[2/3] w-full max-w-lg overflow-hidden border border-border-subtle bg-white lg:mx-0">
                 <Image
                   src={article.featuredImage}
@@ -167,9 +168,6 @@ export default async function ArticlePage({
                   className="object-cover"
                 />
               </div>
-              <figcaption className="mt-2.5 text-xs text-dark-ink/75">
-                {article.imageAlt}
-              </figcaption>
             </figure>
 
             {/* Share Bar (Top) */}
@@ -190,9 +188,35 @@ export default async function ArticlePage({
             ) : null}
 
             {/* Mobile Table of Contents */}
-            <div className="mb-8 lg:hidden">
-              <TableOfContents headings={article.headings} />
-            </div>
+            {article.slug !== "new-years-eve-nail-ideas-2027" ? (
+              <div className="mb-8 lg:hidden">
+                <TableOfContents headings={article.headings} />
+              </div>
+            ) : null}
+
+            {/* Collapsible Jump to a design */}
+            {article.headings.length > 0 ? (
+              <details className="mb-8 border border-border-subtle bg-ivory-soft p-4">
+                <summary className="cursor-pointer font-serif text-base text-dark-ink">
+                  Jump to a design
+                </summary>
+                <ul className="mt-3 space-y-1.5 border-t border-border-subtle pt-3 text-sm">
+                  {article.headings.map((heading) => (
+                    <li
+                      key={heading.id}
+                      className={heading.level === 3 ? "pl-4" : ""}
+                    >
+                      <a
+                        href={`#${heading.id}`}
+                        className="text-dark-ink/80 transition-colors hover:text-warm-brown"
+                      >
+                        {heading.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : null}
 
             {/* MDX Article Body */}
             <MdxRenderer source={article.content} />
@@ -301,7 +325,9 @@ export default async function ArticlePage({
           {/* Sticky Sidebar (Desktop) */}
           <aside className="space-y-6 lg:col-span-4">
             <div className="lg:sticky lg:top-28 lg:space-y-6">
-              <TableOfContents headings={article.headings} />
+              {article.slug !== "new-years-eve-nail-ideas-2027" ? (
+                <TableOfContents headings={article.headings} />
+              ) : null}
 
               <div className="border border-border-subtle bg-white p-6">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-rose">
@@ -355,6 +381,8 @@ export default async function ArticlePage({
           </div>
         </section>
       ) : null}
+      <LeaveAReply articleSlug={article.slug} />
+      <BackToTopButton />
     </article>
   );
 }
