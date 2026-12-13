@@ -4,10 +4,17 @@ Aurevellea articles are stored as MDX files in `src/content/posts/`. The site re
 
 ## Create an article
 
+
 1. Add a file named after the article slug, for example `src/content/posts/my-new-article.mdx`.
 2. Add frontmatter with the article metadata. See an existing post in `src/content/posts/` for a complete example.
 3. Write the article body using Markdown and the MDX components described below.
 4. Preview it locally, then commit and push the file to the production branch to deploy it.
+
+1. Create a Sanity project and a `production` dataset.
+2. Copy `.env.example` to `.env.local` and set the Studio (`SANITY_STUDIO_*`) and website (`NEXT_PUBLIC_SANITY_*`) project ID and dataset variables to the same project values.
+3. Use Node.js 22.22.2 or 24.15.0 (or later patch releases in those LTS lines), matching the Sanity dependency requirements.
+4. Run `npm run sanity:dev` and open the Studio at `http://localhost:3333`.
+5. Add the deployed site URL to the Sanity project's CORS origins.
 
 All `.md` and `.mdx` files in `src/content/posts/` are included in the site. Do not keep unpublished drafts in this folder.
 
