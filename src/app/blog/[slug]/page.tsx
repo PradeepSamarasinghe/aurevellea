@@ -2,7 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Calendar, Clock, User } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Calendar,
+  ChevronDown,
+  Clock,
+  User,
+} from "lucide-react";
 import { AffiliateDisclosureBanner } from "@/components/affiliate/AffiliateDisclosureBanner";
 import { ArticleCard, formatEditorialDate } from "@/components/blog/ArticleCard";
 import { BackToTopButton } from "@/components/blog/BackToTopButton";
@@ -194,11 +201,21 @@ export default async function ArticlePage({
               </div>
             ) : null}
 
-            {/* Collapsible Jump to a design */}
+            {/* Collapsible article navigation */}
             {article.headings.length > 0 ? (
-              <details className="mb-8 border border-border-subtle bg-ivory-soft p-4">
-                <summary className="cursor-pointer font-serif text-base text-dark-ink">
-                  Jump to a design
+              <details className="group mb-8 border border-border-subtle bg-ivory-soft p-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-serif text-base text-dark-ink [&::-webkit-details-marker]:hidden">
+                  {article.slug === "new-years-eve-nail-ideas-2027" ? (
+                    <h2 className="m-0 flex-1 font-serif text-base font-normal text-dark-ink">
+                      Explore by Nail Style
+                    </h2>
+                  ) : (
+                    <span className="flex-1">Jump to a design</span>
+                  )}
+                  <ChevronDown
+                    className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180"
+                    aria-hidden="true"
+                  />
                 </summary>
                 <ul className="mt-3 space-y-1.5 border-t border-border-subtle pt-3 text-sm">
                   {article.headings.map((heading) => (
