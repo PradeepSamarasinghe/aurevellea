@@ -9,6 +9,7 @@ import {
   EditorialProductGrid,
 } from "@/components/affiliate/AffiliateProductCard";
 import { ProductComparisonTable } from "@/components/affiliate/ProductComparisonTable";
+import { ProductGrid, ProductGuideCard } from "@/components/affiliate/ProductGuideCard";
 
 function getTextContent(node: React.ReactNode): string {
   if (typeof node === "string" || typeof node === "number") {
@@ -106,6 +107,8 @@ export async function MdxRenderer({ source }: MdxRendererProps) {
     AffiliateProductCard,
     EditorialProductGrid,
     ProductComparisonTable,
+    ProductGrid,
+    ProductGuideCard,
     EditorialCallout,
     EditorialImage,
   };
