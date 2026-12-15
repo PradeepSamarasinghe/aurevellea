@@ -262,9 +262,9 @@ export default async function HomePage() {
                   key={category.slug}
                   href={category.href}
                   role="listitem"
-                  className="group flex w-[62%] min-w-[220px] max-w-[280px] shrink-0 snap-start flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cocoa focus-visible:ring-offset-2 focus-visible:ring-offset-milk md:w-auto md:min-w-0 md:max-w-none md:shrink md:snap-align-none lg:even:mt-8"
+                  className="group flex w-[62%] min-w-[220px] max-w-[280px] shrink-0 snap-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cocoa focus-visible:ring-offset-2 focus-visible:ring-offset-milk md:w-auto md:min-w-0 md:max-w-none md:shrink md:snap-align-none lg:even:mt-8"
                 >
-                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-petal/40 shadow-[0_18px_40px_-28px_rgba(75,34,24,0.5)] md:aspect-[3/4]">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-petal/40 shadow-[0_18px_40px_-28px_rgba(75,34,24,0.5)] md:aspect-[3/4]">
                     <Image
                       src={category.image}
                       alt={category.imageAlt}
@@ -272,21 +272,14 @@ export default async function HomePage() {
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     />
-                  </div>
-                  <div className="px-1 pt-4">
-                    <p className="text-xs font-medium text-mocha">
-                      {category.eyebrow}
-                    </p>
-                    <h3 className="mt-0.5 font-sans text-lg font-semibold text-cocoa transition-colors group-hover:text-mocha">
-                      {category.name}
-                    </h3>
-                    <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-cocoa">
-                      Explore
-                      <ArrowRight
-                        className="h-3 w-3 transition-transform group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </span>
+                    <div className="absolute inset-0 bg-black/40" />
+                    <div className="absolute inset-0 flex items-center justify-center p-4">
+                      <div className="border border-white/60 px-5 py-2.5 text-center backdrop-blur-[2px] transition-colors group-hover:border-white/80 group-hover:bg-white/10">
+                        <h3 className="font-sans text-base font-bold uppercase tracking-[0.15em] text-white sm:text-lg">
+                          {category.name}
+                        </h3>
+                      </div>
+                    </div>
                   </div>
                 </Link>
               ))}

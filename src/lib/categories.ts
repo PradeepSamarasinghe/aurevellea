@@ -28,7 +28,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     seoTitle: "Women's Fashion & Outfit Inspiration | Aurevellea",
     seoDescription:
       "Explore women's fashion editorial guides, neutral outfit ideas, capsule wardrobe tips, and seasonal styling inspiration from Aurevellea.",
-    image: "/images/articles/elegant-outfit-ideas.jpg",
+    image: "/images/articles/fashion.png",
     imageAlt:
       "Woman in a tailored cream blazer and pleated taupe trousers in soft morning sunlight",
     themes: [
@@ -50,7 +50,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     seoTitle: "Minimal Nail Art & Manicure Ideas | Aurevellea",
     seoDescription:
       "Discover minimal nail designs, modern French manicure ideas, short nail inspiration, wedding nails, and refined polish palettes.",
-    image: "/images/articles/minimal-nail-designs.jpg",
+    image: "/images/articles/nailart.jpg",
     imageAlt:
       "Sheer milky ivory oval nails with delicate micro-gold crescent accent on linen",
     themes: [
@@ -73,7 +73,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     seoTitle: "Beauty, Skincare Routines & Makeup Inspiration | Aurevellea",
     seoDescription:
       "Read approachable beauty routines, minimalist makeup inspiration, and seasonal skincare guides on Aurevellea.",
-    image: "/images/articles/everyday-beauty-essentials.svg",
+    image: "/images/articles/beauty.png",
     imageAlt:
       "Minimalist skincare serum bottle, neutral lip balm, and brush arranged on ivory travertine",
     themes: [
@@ -95,7 +95,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     seoTitle: "Jewellery, Handbags & Fashion Accessories | Aurevellea",
     seoDescription:
       "Explore jewellery styling ideas, classic handbag silhouettes, footwear edits, and accessory inspiration from Aurevellea.",
-    image: "/images/articles/jewellery-styling-ideas.jpg",
+    image: "/images/articles/accessories.png",
     imageAlt:
       "Delicate 14k gold layered necklaces, sculptural hoops, and pearl ring on ivory silk",
     themes: [
@@ -117,7 +117,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     seoTitle: "Everyday Elegance & Lifestyle Inspiration | Aurevellea",
     seoDescription:
       "Discover calm self-care rituals, personal style perspectives, and everyday elegance inspiration on Aurevellea.",
-    image: "/images/articles/versatile-wardrobe.jpg",
+    image: "/images/articles/lifestyle.png",
     imageAlt:
       "Curated neutral capsule wardrobe hanging on a brass garment rack in warm light",
     themes: [
