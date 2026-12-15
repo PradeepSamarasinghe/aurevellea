@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import { ChevronDown } from "lucide-react";
 import * as runtime from "react/jsx-runtime";
 import { evaluate } from "@mdx-js/mdx";
 import remarkGfm from "remark-gfm";
@@ -72,6 +73,26 @@ function EditorialImage({
   );
 }
 
+function FAQItem({
+  question,
+  children,
+}: {
+  question: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <details className="mb-3 rounded-xl border border-border-subtle bg-ivory-soft p-4 sm:p-5">
+      <summary className="flex cursor-pointer items-center justify-between font-serif text-base text-dark-ink sm:text-lg [&::-webkit-details-marker]:hidden">
+        <span>{question}</span>
+        <ChevronDown className="h-5 w-5 shrink-0 text-dark-ink/60 transition-transform duration-200 group-open/details:rotate-180" />
+      </summary>
+      <div className="mt-3 text-sm leading-relaxed text-dark-ink/85 sm:mt-4">
+        {children}
+      </div>
+    </details>
+  );
+}
+
 interface MdxRendererProps {
   source: string;
 }
@@ -111,6 +132,7 @@ export async function MdxRenderer({ source }: MdxRendererProps) {
     ProductGuideCard,
     EditorialCallout,
     EditorialImage,
+    FAQItem,
   };
 
   const { default: MdxContent } = await evaluate(source, {
