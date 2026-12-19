@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = buildPageMetadata({
   title: `Privacy Policy | ${siteConfig.brandName}`,
   description:
-    "Starter Privacy Policy template for Aurevellea outlining data collection, cookies, third-party links, and reader privacy rights.",
+    "Learn how Aurevellea collects, uses, and protects your personal information.",
   path: "/privacy-policy",
 });
 
@@ -24,7 +24,10 @@ export default function PrivacyPolicyPage() {
       <section className="border-b border-border-subtle bg-ivory-soft py-12 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
-            items={[{ name: "Home", href: "/" }, { name: "Privacy Policy" }]}
+            items={[
+              { name: "Home", href: "/" },
+              { name: "Privacy Policy" },
+            ]}
           />
           <p className="mt-6 text-[11px] font-medium uppercase tracking-[0.24em] text-rose">
             Legal &amp; Trust
@@ -33,67 +36,165 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="mt-3 text-xs uppercase tracking-[0.16em] text-dark-ink/75">
-            Starter Template — Review and update before public launch
+            Last Updated: December 2026
           </p>
         </div>
       </section>
 
       <div className="mx-auto max-w-4xl px-4 pt-10 sm:px-6 lg:px-8">
         <div className="mb-8 border border-blush bg-ivory-soft p-5 text-sm text-warm-brown">
-          <strong>Owner Notice:</strong> This is a starter Privacy Policy
-          template. Please verify all details—including your contact email,
-          analytics providers, email service provider, and applicable regional
-          privacy laws (such as CCPA/CPRA or GDPR)—before publishing.
+          <strong>Owner Notice:</strong> This Privacy Policy is a template.
+          Review and customize it according to your actual data collection
+          practices, jurisdiction, and applicable privacy laws before public
+          launch.
         </div>
 
         <div className="editorial-prose">
-          <h2>1. Information We Collect</h2>
+          <h2>1. Introduction</h2>
           <p>
-            {siteConfig.brandName} currently operates as an informational
-            editorial website. Unless you voluntarily submit an inquiry or
-            subscribe to an email list once active, we do not directly collect
-            personal contact details.
-          </p>
-          <p>
-            [Update this section if you enable analytics tools, embedded forms,
-            or newsletter signups.]
+            {siteConfig.brandName} ("we," "our," or "us") respects your privacy
+            and is committed to protecting your personal information. This
+            Privacy Policy explains how we collect, use, and safeguard your data
+            when you visit our website.
           </p>
 
-          <h2>2. Cookies and Usage Analytics</h2>
+          <h2>2. Information We Collect</h2>
+          <h3>Information You Provide</h3>
           <p>
-            Standard hosting infrastructure may log basic technical request
-            information (such as browser type, referring page, and approximate
-            timestamp) for security and site reliability. If privacy-friendly or
-            third-party analytics tools are added in the future, this policy
-            should list each provider and explain how visitors can manage
-            preferences.
+            We may collect information you voluntarily provide, such as:
+          </p>
+          <ul>
+            <li>
+              Contact information (name, email address) when you submit our
+              contact form
+            </li>
+            <li>
+              Newsletter subscription information (email address) if you choose
+              to subscribe
+            </li>
+          </ul>
+
+          <h3>Automatically Collected Information</h3>
+          <p>
+            When you visit {siteConfig.brandName}, we may automatically collect
+            certain technical information, including:
+          </p>
+          <ul>
+            <li>IP address</li>
+            <li>Browser type and version</li>
+            <li>Operating system</li>
+            <li>Referring website</li>
+            <li>Pages visited and time spent on pages</li>
+          </ul>
+
+          <h2>3. How We Use Your Information</h2>
+          <p>We use the information we collect to:</p>
+          <ul>
+            <li>Respond to your inquiries via our contact form</li>
+            <li>Send newsletter content if you have subscribed</li>
+            <li>Improve our website content and user experience</li>
+            <li>Analyze website traffic and usage patterns</li>
+            <li>Comply with legal obligations</li>
+          </ul>
+
+          <h2>4. Cookies and Tracking Technologies</h2>
+          <p>
+            {siteConfig.brandName} uses cookies and similar tracking technologies
+            to enhance your browsing experience. Cookies are small text files
+            stored on your device that help us understand how you use our site.
+          </p>
+          <p>
+            For detailed information about the specific cookies we use and how
+            to manage them, please refer to our{" "}
+            <a href="/cookie-policy">Cookie Policy</a>.
           </p>
 
-          <h2>3. External &amp; Future Affiliate Links</h2>
+          <h2>5. Third-Party Services</h2>
           <p>
-            Articles on {siteConfig.brandName} may link to external websites.
-            Those external sites operate under their own privacy policies and
-            terms. When affiliate programs are introduced in the future,
-            third-party retailers may use cookies or referral parameters to
-            attribute qualifying visits.
+            We may use third-party services to help operate our website, such
+            as:
+          </p>
+          <ul>
+            <li>Analytics services (e.g., Google Analytics)</li>
+            <li>Email marketing services (if applicable)</li>
+            <li>Content delivery networks</li>
+          </ul>
+          <p>
+            These third parties may have access to your information only to
+            perform specific tasks on our behalf and are obligated not to
+            disclose or use it for any other purpose.
           </p>
 
-          <h2>4. Children&apos;s Privacy</h2>
+          <h2>6. Data Sharing and Disclosure</h2>
           <p>
-            {siteConfig.brandName} is intended for a general adult audience and
-            does not knowingly collect personal information from children under
-            13 years of age.
+            We do not sell, trade, or rent your personal identification
+            information to others. We may share your information only in the
+            following circumstances:
+          </p>
+          <ul>
+            <li>
+              With service providers who perform services on our behalf
+            </li>
+            <li>When required by law or to protect our rights</li>
+            <li>With your consent for specific purposes</li>
+          </ul>
+
+          <h2>7. Data Security</h2>
+          <p>
+            We implement reasonable security measures to protect your personal
+            information from unauthorized access, alteration, or destruction.
+            However, no method of transmission over the internet is 100% secure,
+            and we cannot guarantee absolute security.
           </p>
 
-          <h2>5. Contact Regarding Privacy</h2>
+          <h2>8. Your Rights</h2>
           <p>
-            Privacy questions or requests may be sent to:{" "}
-            {siteConfig.contactEmail || "[Insert verified privacy contact email]"}
-            .
+            Depending on your location, you may have the following rights
+            regarding your personal information:
+          </p>
+          <ul>
+            <li>Access to your personal information</li>
+            <li>Correction of inaccurate information</li>
+            <li>Deletion of your personal information</li>
+            <li>Opt-out of marketing communications</li>
+            <li>Data portability (where applicable)</li>
+          </ul>
+          <p>
+            To exercise these rights, please contact us using the information
+            provided in the Contact section below.
+          </p>
+
+          <h2>9. Children's Privacy</h2>
+          <p>
+            {siteConfig.brandName} is not intended for children under the age
+            of 13. We do not knowingly collect personal information from
+            children under 13. If you are a parent or guardian and believe your
+            child has provided us with personal information, please contact us.
+          </p>
+
+          <h2>10. International Visitors</h2>
+          <p>
+            {siteConfig.brandName} is intended primarily for visitors in the{" "}
+            {siteConfig.audienceRegion}. If you are visiting from outside this
+            region, please be aware that your information may be transferred to
+            and processed in countries with different data protection laws.
+          </p>
+
+          <h2>11. Changes to This Privacy Policy</h2>
+          <p>
+            We may update this Privacy Policy from time to time. We will notify
+            you of any material changes by posting the new policy on this page
+            with an updated revision date.
+          </p>
+
+          <h2>12. Contact Us</h2>
+          <p>
+            If you have questions about this Privacy Policy or our data
+            practices, please contact us through our{" "}
+            <a href="/contact">Contact page</a>.
           </p>
         </div>
       </div>
     </div>
   );
 }
-

@@ -140,6 +140,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/cookie-policy"
+                  className="text-ivory/80 transition-colors hover:text-blush"
+                >
+                  Cookie Policy
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/terms"
                   className="text-ivory/80 transition-colors hover:text-blush"
                 >
