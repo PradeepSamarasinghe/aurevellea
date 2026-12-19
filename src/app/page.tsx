@@ -225,9 +225,9 @@ export default async function HomePage() {
       <section className="relative z-30 px-5 sm:px-6 lg:-mt-9 lg:px-8">
         <div className="mx-auto grid max-w-4xl grid-cols-3 divide-x divide-cocoa/10 rounded-2xl border border-white/70 bg-white/75 py-5 shadow-[0_20px_50px_-30px_rgba(75,34,24,0.45)] backdrop-blur">
           {[
-            ["Curated", "Outfit & capsule edits"],
-            ["Visual", "2:3 Pinterest nail guides"],
-            ["Honest", "Independent editorial"],
+            ["Timeless", "Classic outfit formulas"],
+            ["Minimal", "Clean nail art inspiration"],
+            ["Practical", "Everyday beauty routines"],
           ].map(([title, text]) => (
             <div key={title} className="px-3 text-center sm:px-6">
               <p className="font-sans text-base font-semibold text-cocoa sm:text-lg">
